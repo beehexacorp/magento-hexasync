@@ -13,7 +13,7 @@ Faster and more accurate customer management process
 
 #### Website: https://www.beehexa.com/
 
-``beehexacorp/module-hexa-sync``
+``beehexa/module-hexasync``
 
  - [Main Functionalities](#markdown-header-main-functionalities)
  - [Installation](#markdown-header-installation)
@@ -35,7 +35,7 @@ Faster and more accurate customer management process
  - Flush the cache by running `php bin/magento cache:flush`
 
 ### Type 2: Composer
- - Install the module composer by running `composer require beehexacorp/module-hexa-sync`
+ - Install the module composer by running `composer require beehexa/module-hexasync`
  - enable the module by running `php bin/magento module:enable Beehexa_HexaSync`
  - apply database updates by running `php bin/magento setup:upgrade`\*
  - Flush the cache by running `php bin/magento cache:flush`

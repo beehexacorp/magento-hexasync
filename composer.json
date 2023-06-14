@@ -1,5 +1,5 @@
 {
-    "name": "beehexacorp/module-hexa-sync",
+    "name": "beehexa/module-hexasync",
     "version": "24.6.10",
     "description": "Beehexa HexaSync integration",
     "type": "magento2-module",
@@ -7,7 +7,7 @@
         "php": "~7.2 || ~8.0 || ~8.1",
         "phpseclib/phpseclib": "~3",
         "magento/framework": ">=102",
-        "beehexacorp/magento-base": "~2 || ~v2"
+        "beehexa/magento-base": "~2 || ~v2"
     },
     "authors": [
         {
