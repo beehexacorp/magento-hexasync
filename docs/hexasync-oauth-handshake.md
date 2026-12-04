@@ -1,7 +1,7 @@
 # Magento ⇄ HexaSync store registration (OAuth 1.0a)
 
 Spec for the two HexaSync endpoints behind the **Register Store** button of the `Beehexa_HexaSync` Magento
-module (version after 25.3.1).
+module (version 25.4.1 and later).
 
 This is Magento's standard integration handshake
 ([Adobe docs: OAuth-based authentication](https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-oauth/)).

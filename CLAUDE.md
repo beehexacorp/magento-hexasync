@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`Beehexa_HexaSync` (`beehexacorp/module-hexa-sync`) is a Magento 2.4 module published on Adobe Commerce Marketplace. It does no data syncing itself: its job is to create a Magento integration (OAuth credentials) and hand those credentials to the external HexaSync platform, which then calls Magento's REST API.
+`Beehexa_HexaSync` (`beehexacorp/module-hexasync`) is a Magento 2.4 module published on Adobe Commerce Marketplace. It does no data syncing itself: its job is to create a Magento integration (OAuth credentials) and hand those credentials to the external HexaSync platform, which then calls Magento's REST API.
 
 This git repository is the module directory only (`app/code/Beehexa/HexaSync` inside a Magento install, remote `beehexacorp/magento-hexasync`, branch `M2.4`). The surrounding Magento root (`../../../..`, Magento 2.4.7-p1) is a separate, unversioned dev sandbox.
 
@@ -23,7 +23,7 @@ cd /home/hidrole/Workspace/Sites/defaultm2.local
 - Pass the command and its arguments directly, as above. The wrapper script expands `$@` unquoted, so `bash -c 'cmd1; cmd2'` is word-split and only the first word runs.
 - The owner's interactive shell has `alias php='./docker-compose run --rm deploy bash'` (opens a shell in the container); the alias is not available in non-interactive shells.
 - The web containers are started separately by the owner (`apache up -d`). The site is `https://defaultm2.local/` behind the shared `nginx-proxy` on 127.0.0.1, with a certificate signed by the private CA at `/home/hidrole/Workspace/.shared-services/nginx-proxy/certs/.root-ca/rootCA.pem` (renewed 2026-11-20, valid to 2036). The CA is trusted in the user's NSS database (`~/.pki/nssdb`), so the Claude desktop built-in browser can open the site.
-- Marketplace submission runs the `Magento2` PHPCS standard; it must pass before a release. Baseline on 25.3.1: 0 errors, about 215 warnings (mostly missing docblocks in `Api/Data/*Interface.php`).
+- Marketplace submission runs the `Magento2` PHPCS standard; it must pass before a release. Baseline on 25.4.1: 0 errors, about 215 warnings (mostly missing docblocks in `Api/Data/*Interface.php`).
 - There are no tests in this module (no `Test/` directory).
 - The sandbox runs in developer mode. `Beehexa_Base` was copied into `app/code/Beehexa/Base` from another local site for testing; it is not part of this repository.
 - After changing `etc/*.xml`, constructor signatures, or anything under `Api/`, run `setup:di:compile` (or clear `generated/`) since factories and interceptors are generated.

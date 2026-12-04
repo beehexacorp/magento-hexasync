@@ -46,7 +46,7 @@ This is core modules for HexaSync's modules.
 
 ### Type 2: Composer
 
-- Install the module composer by running `composer require beehexacorp/module-hexa-sync`
+- Install the module composer by running `composer require beehexacorp/module-hexasync`
 - enable the module by running `php bin/magento module:enable Beehexa_HexaSync`
 - apply database updates by running `php bin/magento setup:upgrade`\*
 - Flush the cache by running `php bin/magento cache:flush`
