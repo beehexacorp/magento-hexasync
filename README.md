@@ -59,3 +59,8 @@ Store -> Configuration -> Beehexa Corp
 
 - Cronjob
     - beehexa_base_fetching_news
+
+## More from Beehexa
+
+Part of Beehexa's open-source work:
+[HexaSync for Magento 2 on beehexa.com](https://www.beehexa.com/resources/open-source/magento-hexasync/)
