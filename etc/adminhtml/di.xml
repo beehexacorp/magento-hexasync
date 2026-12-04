@@ -6,11 +6,8 @@
 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
-    <preference for="Magento\Integration\Block\Adminhtml\Integration"
-                type="Beehexa\HexaSync\Block\Adminhtml\Integration"/>
-    <type name="Beehexa\HexaSync\Block\Adminhtml\Integration">
-        <arguments>
-            <argument name="hexaSyncManagement" xsi:type="object">Beehexa\HexaSync\Model\HexaSyncIntegrationManagement</argument>
-        </arguments>
+    <type name="Magento\Integration\Block\Adminhtml\Integration">
+        <plugin name="beehexa_hexasync_generate_integration_button"
+                type="Beehexa\HexaSync\Plugin\Block\Adminhtml\IntegrationPlugin"/>
     </type>
 </config>

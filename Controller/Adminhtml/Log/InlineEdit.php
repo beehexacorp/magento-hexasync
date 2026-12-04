@@ -17,6 +17,8 @@ class InlineEdit extends \Magento\Backend\App\Action
     protected $jsonFactory;
 
     /**
+     * Constructor
+     *
      * @param \Magento\Backend\App\Action\Context $context
      * @param \Magento\Framework\Controller\Result\JsonFactory $jsonFactory
      */
@@ -66,4 +68,3 @@ class InlineEdit extends \Magento\Backend\App\Action
         ]);
     }
 }
-

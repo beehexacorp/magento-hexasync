@@ -13,6 +13,8 @@ class Edit extends \Beehexa\HexaSync\Controller\Adminhtml\Log
     protected $resultPageFactory;
 
     /**
+     * Constructor
+     *
      * @param \Magento\Backend\App\Action\Context $context
      * @param \Magento\Framework\Registry $coreRegistry
      * @param \Magento\Framework\View\Result\PageFactory $resultPageFactory
@@ -61,4 +63,3 @@ class Edit extends \Beehexa\HexaSync\Controller\Adminhtml\Log
         return $resultPage;
     }
 }
-

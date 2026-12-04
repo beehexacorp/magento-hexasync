@@ -13,6 +13,8 @@ class SaveAndContinueButton extends GenericButton implements ButtonProviderInter
 {
 
     /**
+     * Get button data
+     *
      * @return array
      */
     public function getButtonData()
@@ -29,4 +31,3 @@ class SaveAndContinueButton extends GenericButton implements ButtonProviderInter
         ];
     }
 }
-

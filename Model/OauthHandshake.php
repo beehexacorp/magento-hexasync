@@ -87,6 +87,8 @@ class OauthHandshake
     private LoggerInterface $logger;
 
     /**
+     * Constructor
+     *
      * @param HexaSyncIntegrationManagement $integrationManagement
      * @param OauthServiceInterface $oauthService
      * @param TokenFactory $tokenFactory

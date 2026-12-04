@@ -35,6 +35,8 @@ class Regenerate extends BackendAction implements HttpPostActionInterface
     protected StripTags $stripTags;
 
     /**
+     * Constructor
+     *
      * @param Context $context
      * @param HexaSyncIntegrationInterface $hexaSyncManagement
      * @param StripTags $stripTags

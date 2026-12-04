@@ -23,7 +23,6 @@ class RegisteredInformation extends Field
     protected HexaSyncIntegrationManagement $hexaSyncIntegrationManagement;
 
     /**
-     *
      * RegisteredInformation constructor
      *
      * @param Context $context

@@ -34,6 +34,8 @@ class RegisterStore extends Field
     private HexaSyncIntegrationManagement $integrationManagement;
 
     /**
+     * Constructor
+     *
      * @param Context $context
      * @param HexaSyncData $hexasyncHelper
      * @param OauthHandshake $oauthHandshake

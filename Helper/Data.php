@@ -24,8 +24,8 @@ class Data extends AbstractHelper
      */
     public function getServiceEndpoint(
         string  $scopeType = ScopeConfigInterface::SCOPE_TYPE_DEFAULT,
-        ?string $scopeCode = null): ?string
-    {
+        ?string $scopeCode = null
+    ): ?string {
         return $this->scopeConfig->getValue(self::XML_CONFIG_SERVICE_ENDPOINT_PATH, $scopeType, $scopeCode);
     }
 

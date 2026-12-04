@@ -19,8 +19,8 @@ class RegisterInformation extends Data
      */
     public function getAccount(
         string  $scopeType = ScopeConfigInterface::SCOPE_TYPE_DEFAULT,
-        ?string $scopeCode = null): ?string
-    {
+        ?string $scopeCode = null
+    ): ?string {
         return $this->getConfigValue('connector/account', $scopeType, $scopeCode);
     }
 
@@ -33,8 +33,8 @@ class RegisterInformation extends Data
      */
     public function getStatus(
         string  $scopeType = ScopeConfigInterface::SCOPE_TYPE_DEFAULT,
-        ?string $scopeCode = null): ?string
-    {
+        ?string $scopeCode = null
+    ): ?string {
         return $this->getConfigValue('connector/status', $scopeType, $scopeCode);
     }
 
@@ -47,8 +47,8 @@ class RegisterInformation extends Data
      */
     public function getStoreName(
         string  $scopeType = ScopeConfigInterface::SCOPE_TYPE_DEFAULT,
-        ?string $scopeCode = null): ?string
-    {
+        ?string $scopeCode = null
+    ): ?string {
         return $this->getConfigValue('connector/store_name', $scopeType, $scopeCode);
     }
 
@@ -61,8 +61,8 @@ class RegisterInformation extends Data
      */
     public function getAPIVersion(
         string  $scopeType = ScopeConfigInterface::SCOPE_TYPE_DEFAULT,
-        ?string $scopeCode = null): ?string
-    {
+        ?string $scopeCode = null
+    ): ?string {
         return $this->getConfigValue('connector/version', $scopeType, $scopeCode);
     }
 }

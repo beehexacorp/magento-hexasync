@@ -8,8 +8,6 @@ namespace Beehexa\HexaSync\Model;
 
 use Beehexa\HexaSync\Api\Data\HexaSyncInfoDataInterface;
 use Beehexa\HexaSync\Api\Data\HexaSyncInfoDataInterfaceFactory;
-use Beehexa\HexaSync\Api\Data\HexaSyncIntegrationDataInterface;
-use Beehexa\HexaSync\Api\Data\HexaSyncIntegrationDataInterfaceFactory;
 use Beehexa\HexaSync\Api\HexaSyncIntegrationInterface;
 use Beehexa\HexaSync\Helper\RegisterInformation;
 use Beehexa\HexaSync\Model\Context as HexaSyncContext;
@@ -22,7 +20,6 @@ use Magento\Framework\App\Config\ConfigResource\ConfigInterface;
 use Magento\Framework\Event\ManagerInterface as EventManager;
 use Magento\Framework\Exception\AlreadyExistsException;
 use Magento\Framework\Exception\IntegrationException;
-use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Integration\Api\IntegrationServiceInterface;
 use Magento\Integration\Api\OauthServiceInterface;
 use Magento\Integration\Model\Integration;
@@ -40,11 +37,6 @@ class HexaSyncIntegrationManagement implements HexaSyncIntegrationInterface
      * @var StoreManagerInterface
      */
     protected StoreManagerInterface $storeManager;
-
-    /**
-     * @var HexaSyncIntegrationDataInterfaceFactory
-     */
-    protected HexaSyncIntegrationDataInterfaceFactory $hexaSyncIntegrationDataInterfaceFactory;
 
     /**
      * @var HexaSyncInfoDataInterfaceFactory
@@ -123,7 +115,6 @@ class HexaSyncIntegrationManagement implements HexaSyncIntegrationInterface
         ReinitableConfigInterface   $reinitableConfig
     ) {
         $this->integrationService = $integrationService;
-        $this->hexaSyncIntegrationDataInterfaceFactory = $context->getHexaSyncIntegrationDataInterfaceFactory();
         $this->hexaSyncInfoDataInterfaceFactory = $context->getHexaSyncInfoDataInterfaceFactory();
         $this->registerHelper = $context->getRegisterHelper();
         $this->systemConfig = $systemConfig;
@@ -139,29 +130,7 @@ class HexaSyncIntegrationManagement implements HexaSyncIntegrationInterface
     /**
      * @inheritDoc
      */
-    public function activateIntegration(?Integration $integration): bool
-    {
-        if (null == $integration) {
-            $integration = $this->getIntegration();
-        }
-        if (!$integration->getId()) {
-            throw new NoSuchEntityException(__('Cannot find predefined integration user!'));
-        }
-        $integrationData = $this->getIntegrationData($integration->getName(), Integration::STATUS_ACTIVE);
-        unset($integrationData['entity_id']);
-        $integrationData['integration_id'] = $integration->getId();
-        $this->eventManager->dispatch($this->_eventPrefix . '_active_before', ['integration' => $integration]);
-        $this->integrationService->update($integrationData);
-        $this->eventManager->dispatch($this->_eventPrefix . '_active_after', ['integration' => $integration]);
-        return true;
-    }
-
-    /**
-     * Getter for integration
-     *
-     * @return Integration
-     */
-    public function getIntegration()
+    public function getIntegration(): Integration
     {
         $integrationName = $this->systemConfig->getConfigDataValue('hexasync/integration_name');
         return $this->integrationService->findByName($integrationName);
@@ -220,23 +189,6 @@ class HexaSyncIntegrationManagement implements HexaSyncIntegrationInterface
         $integrationData['endpoint'] = $endpoint;
         $integrationData['identity_link_url'] = $identityLinkUrl;
         return $this->integrationService->update($integrationData);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function getByName($name): HexaSyncIntegrationDataInterface
-    {
-        $integration = $this->integrationService->findByName($name);
-        //Implement later.
-        return $this->hexaSyncIntegrationDataInterfaceFactory->create([
-            'data' => [
-                'access_token' => $integration->getData('access_token'),
-                'access_token_secret' => $integration->getData('access_token_secret'),
-                'consumer_key' => $integration->getData('consumer_key'),
-                'consumer_secret' => $integration->getData('consumer_secret')
-            ]
-        ]);
     }
 
     /**
@@ -311,6 +263,12 @@ class HexaSyncIntegrationManagement implements HexaSyncIntegrationInterface
         ]);
     }
 
+    /**
+     * Replace the config writer
+     *
+     * @param ConfigInterface $configManager
+     * @return HexaSyncIntegrationManagement
+     */
     public function setConfigManager(ConfigInterface $configManager): HexaSyncIntegrationManagement
     {
         $this->configManager = $configManager;

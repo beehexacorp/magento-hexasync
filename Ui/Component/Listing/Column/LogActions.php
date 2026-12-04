@@ -10,10 +10,12 @@ namespace Beehexa\HexaSync\Ui\Component\Listing\Column;
 class LogActions extends \Magento\Ui\Component\Listing\Columns\Column
 {
 
-    const URL_PATH_EDIT = 'beehexa_hexasync/log/edit';
+    public const URL_PATH_EDIT = 'beehexa_hexasync/log/edit';
     protected $urlBuilder;
 
     /**
+     * Constructor
+     *
      * @param \Magento\Framework\View\Element\UiComponent\ContextInterface $context
      * @param \Magento\Framework\View\Element\UiComponentFactory $uiComponentFactory
      * @param \Magento\Framework\UrlInterface $urlBuilder

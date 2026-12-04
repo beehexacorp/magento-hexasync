@@ -51,6 +51,8 @@ class Register extends BackendAction implements HttpPostActionInterface
     private LoggerInterface $logger;
 
     /**
+     * Constructor
+     *
      * @param Context $context
      * @param StoreManagerInterface $storeManager
      * @param OauthHandshake $oauthHandshake

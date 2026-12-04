@@ -7,17 +7,11 @@
 namespace Beehexa\HexaSync\Model;
 
 use Beehexa\HexaSync\Api\Data\HexaSyncInfoDataInterfaceFactory;
-use Beehexa\HexaSync\Api\Data\HexaSyncIntegrationDataInterfaceFactory;
 use Beehexa\HexaSync\Helper\Data as BeehexaData;
 use Beehexa\HexaSync\Helper\RegisterInformation;
 
 class Context
 {
-    /**
-     * @var HexaSyncIntegrationDataInterfaceFactory
-     */
-    protected HexaSyncIntegrationDataInterfaceFactory $hexaSyncIntegrationDataInterfaceFactory;
-
     /**
      * @var BeehexaData
      */
@@ -39,28 +33,15 @@ class Context
      * @param BeehexaData $beehexaHelper
      * @param RegisterInformation $registerInformation
      * @param HexaSyncInfoDataInterfaceFactory $hexaSyncInfoDataInterfaceFactory
-     * @param HexaSyncIntegrationDataInterfaceFactory $hexaSyncIntegrationDataInterfaceFactory
      */
     public function __construct(
-        BeehexaData                             $beehexaHelper,
-        RegisterInformation                     $registerInformation,
-        HexaSyncInfoDataInterfaceFactory        $hexaSyncInfoDataInterfaceFactory,
-        HexaSyncIntegrationDataInterfaceFactory $hexaSyncIntegrationDataInterfaceFactory
+        BeehexaData                      $beehexaHelper,
+        RegisterInformation              $registerInformation,
+        HexaSyncInfoDataInterfaceFactory $hexaSyncInfoDataInterfaceFactory
     ) {
         $this->beehexaHelper = $beehexaHelper;
         $this->hexaSyncInfoDataInterfaceFactory = $hexaSyncInfoDataInterfaceFactory;
         $this->registerInformation = $registerInformation;
-        $this->hexaSyncIntegrationDataInterfaceFactory = $hexaSyncIntegrationDataInterfaceFactory;
-    }
-
-    /**
-     * Getter for HexaSyncIntegrationDataInterfaceFactory
-     *
-     * @return HexaSyncIntegrationDataInterfaceFactory
-     */
-    public function getHexaSyncIntegrationDataInterfaceFactory():   \Beehexa\HexaSync\Api\Data\HexaSyncIntegrationDataInterfaceFactory
-    {
-        return $this->hexaSyncIntegrationDataInterfaceFactory;
     }
 
     /**

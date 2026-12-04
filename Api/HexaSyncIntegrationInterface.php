@@ -6,17 +6,8 @@
 
 namespace Beehexa\HexaSync\Api;
 
-
 interface HexaSyncIntegrationInterface
 {
-    /**
-     * Get Connector by Name
-     *
-     * @param string $name
-     * @return \Beehexa\HexaSync\Api\Data\HexaSyncIntegrationDataInterface
-     */
-    public function getByName(string $name): \Beehexa\HexaSync\Api\Data\HexaSyncIntegrationDataInterface;
-
     /**
      * Saving connector info
      *
@@ -41,12 +32,11 @@ interface HexaSyncIntegrationInterface
     public function generateIntegration(): \Magento\Integration\Model\Integration;
 
     /**
-     * Activate predefined integration user
+     * Integration named by the hexasync/integration_name setting
      *
-     * @param \Magento\Integration\Model\Integration|null $integration
-     * @return bool
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
-     * @throws \Magento\Framework\Exception\IntegrationException
+     * The returned model has no id when the integration does not exist yet.
+     *
+     * @return \Magento\Integration\Model\Integration
      */
-    public function activateIntegration(?\Magento\Integration\Model\Integration $integration): bool;
+    public function getIntegration(): \Magento\Integration\Model\Integration;
 }

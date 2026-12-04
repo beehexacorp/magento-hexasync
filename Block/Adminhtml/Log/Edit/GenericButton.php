@@ -15,6 +15,8 @@ abstract class GenericButton
     protected $context;
 
     /**
+     * Constructor
+     *
      * @param \Magento\Backend\Block\Widget\Context $context
      */
     public function __construct(Context $context)
@@ -44,4 +46,3 @@ abstract class GenericButton
         return $this->context->getUrlBuilder()->getUrl($route, $params);
     }
 }
-

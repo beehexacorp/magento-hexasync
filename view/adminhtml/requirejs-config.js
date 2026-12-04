@@ -6,8 +6,7 @@
 var config = {
     map: {
         '*': {
-            beehexaRegisterStore: 'Beehexa_HexaSync/js/register-store',
-            beehexaGenerateIntegration: 'Beehexa_HexaSync/js/generate-integration',
+            beehexaRegisterStore: 'Beehexa_HexaSync/js/register-store'
         }
     }
 };

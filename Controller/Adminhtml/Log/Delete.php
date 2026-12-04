@@ -48,4 +48,3 @@ class Delete extends \Beehexa\HexaSync\Controller\Adminhtml\Log
         return $resultRedirect->setPath('*/*/');
     }
 }
-

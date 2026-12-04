@@ -23,7 +23,7 @@ cd /home/hidrole/Workspace/Sites/defaultm2.local
 - Pass the command and its arguments directly, as above. The wrapper script expands `$@` unquoted, so `bash -c 'cmd1; cmd2'` is word-split and only the first word runs.
 - The owner's interactive shell has `alias php='./docker-compose run --rm deploy bash'` (opens a shell in the container); the alias is not available in non-interactive shells.
 - The web containers are started separately by the owner (`apache up -d`). The site is `https://defaultm2.local/` behind the shared `nginx-proxy` on 127.0.0.1, with a certificate signed by the private CA at `/home/hidrole/Workspace/.shared-services/nginx-proxy/certs/.root-ca/rootCA.pem` (renewed 2026-11-20, valid to 2036). The CA is trusted in the user's NSS database (`~/.pki/nssdb`), so the Claude desktop built-in browser can open the site.
-- Marketplace submission runs the `Magento2` PHPCS standard; it must pass before a release. Baseline on 25.4.1: 0 errors, about 215 warnings (mostly missing docblocks in `Api/Data/*Interface.php`).
+- Marketplace submission runs the `Magento2` PHPCS standard; it must pass before a release. Baseline after 25.4.1: 0 errors, 32 warnings.
 - There are no tests in this module (no `Test/` directory).
 - The sandbox runs in developer mode. `Beehexa_Base` was copied into `app/code/Beehexa/Base` from another local site for testing; it is not part of this repository.
 - After changing `etc/*.xml`, constructor signatures, or anything under `Api/`, run `setup:di:compile` (or clear `generated/`) since factories and interceptors are generated.
@@ -47,7 +47,7 @@ To test the handshake locally, run a small server implementing the two URLs (the
 ### Other pieces
 
 - `GET /V1/store-information[/:storeId]` (`Model/StoreInformation`) exposes Magento's store address/contact info per store view for HexaSync to read.
-- `Block/Adminhtml/Integration` replaces the core `Magento\Integration\Block\Adminhtml\Integration` via a `<preference>` in `etc/adminhtml/di.xml` to add a "Generate HexaSync User" button on System → Integrations.
+- `Plugin/Block/Adminhtml/IntegrationPlugin` (declared in `etc/adminhtml/di.xml`) adds a "Generate HexaSync User" button on System → Integrations while the integration does not exist. The button posts to `hexasync/integration/regenerate` through `mage/dataPost`.
 
 ### Sync log (since 25.1.x)
 
@@ -62,9 +62,7 @@ HexaSync pushes sync results to `POST /V1/hexasync/log` (`Model/LogRepository`, 
 - `Register` and `Regenerate` admin controllers are POST-only; callers must send `form_key`.
 - **Two config namespaces**: `hexasync/integration_name` (default in `etc/config.xml`) versus `beehexa/...` for everything else (`Helper/Data::XML_CONFIG_PREFIX`).
 - The "View on HexaSync" link in the log grid uses the configured Service Endpoint (default scope), falling back to `Helper/Data::HEXASYNC_BASE_URL` (`https://app.hexasync.com`). `beta.hexasync.com` is no longer used.
-- `HexaSyncIntegrationInterface` does not declare `getIntegration()`, yet `Regenerate` calls it on the interface type; it only exists on the concrete `HexaSyncIntegrationManagement`.
 - The config section `beehexa` is shared with `Beehexa_Base` and uses the resource `Magento_Backend::admin`; changing it here also affects Base's group.
-- Unused code that looks live: `HexaSyncIntegrationManagement::getByName()` and `::activateIntegration()`, `Model/Data/HexaSyncIntegrationData`, and the `GenerateIntegration` block/template/JS (not referenced from `system.xml`).
 
 ### Versioning
 

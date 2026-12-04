@@ -19,6 +19,8 @@ class Save extends \Magento\Backend\App\Action
     protected $dataPersistor;
 
     /**
+     * Constructor
+     *
      * @param \Magento\Backend\App\Action\Context $context
      * @param \Magento\Framework\App\Request\DataPersistorInterface $dataPersistor
      */
@@ -72,4 +74,3 @@ class Save extends \Magento\Backend\App\Action
         return $resultRedirect->setPath('*/*/');
     }
 }
-

@@ -23,6 +23,8 @@ class AddingIntegrationUser implements DataPatchInterface
     protected HexaSyncIntegrationManagement $integrationManager;
 
     /**
+     * Constructor
+     *
      * @param HexaSyncIntegrationManagement $integrationManager
      */
     public function __construct(

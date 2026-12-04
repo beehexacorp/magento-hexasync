@@ -16,6 +16,8 @@ abstract class Log extends \Magento\Backend\App\Action
     public const MENU_ID = 'Beehexa_HexaSync::beehexa_hexasync_log';
 
     /**
+     * Constructor
+     *
      * @param \Magento\Backend\App\Action\Context $context
      * @param \Magento\Framework\Registry $coreRegistry
      */
@@ -41,4 +43,3 @@ abstract class Log extends \Magento\Backend\App\Action
         return $resultPage;
     }
 }
-

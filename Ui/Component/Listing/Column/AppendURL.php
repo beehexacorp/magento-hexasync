@@ -26,6 +26,8 @@ class AppendURL extends \Magento\Ui\Component\Listing\Columns\Column
     private Data $hexasyncHelper;
 
     /**
+     * Constructor
+     *
      * @param ContextInterface $context
      * @param UiComponentFactory $uiComponentFactory
      * @param Escaper $escaper
