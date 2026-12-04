@@ -48,6 +48,8 @@ class LogRepository implements LogRepositoryInterface
 
 
     /**
+     * Constructor
+     *
      * @param ResourceLog $resource
      * @param LogInterfaceFactory $logFactory
      * @param LogCollectionFactory $logCollectionFactory
@@ -146,4 +148,3 @@ class LogRepository implements LogRepositoryInterface
         return $this->delete($this->get($logId));
     }
 }
-

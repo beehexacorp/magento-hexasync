@@ -30,6 +30,8 @@ class DataProvider extends AbstractDataProvider
 
 
     /**
+     * Constructor
+     *
      * @param string $name
      * @param string $primaryFieldName
      * @param string $requestFieldName
@@ -76,4 +78,3 @@ class DataProvider extends AbstractDataProvider
         return $this->loadedData;
     }
 }
-

@@ -14,6 +14,7 @@ interface LogRepositoryInterface
 
     /**
      * Save log
+     *
      * @param \Beehexa\HexaSync\Api\Data\LogInterface $log
      * @return \Beehexa\HexaSync\Api\Data\LogInterface
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -24,6 +25,7 @@ interface LogRepositoryInterface
 
     /**
      * Retrieve log
+     *
      * @param string $logId
      * @return \Beehexa\HexaSync\Api\Data\LogInterface
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -32,6 +34,7 @@ interface LogRepositoryInterface
 
     /**
      * Retrieve log matching the specified criteria.
+     *
      * @param \Magento\Framework\Api\SearchCriteriaInterface $searchCriteria
      * @return \Beehexa\HexaSync\Api\Data\LogSearchResultsInterface
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -42,6 +45,7 @@ interface LogRepositoryInterface
 
     /**
      * Delete log
+     *
      * @param \Beehexa\HexaSync\Api\Data\LogInterface $log
      * @return bool true on success
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -52,6 +56,7 @@ interface LogRepositoryInterface
 
     /**
      * Delete log by ID
+     *
      * @param string $logId
      * @return bool true on success
      * @throws \Magento\Framework\Exception\NoSuchEntityException
@@ -59,4 +64,3 @@ interface LogRepositoryInterface
      */
     public function deleteById($logId);
 }
-

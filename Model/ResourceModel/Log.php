@@ -20,4 +20,3 @@ class Log extends AbstractDb
         $this->_init('beehexa_hexasync_log', 'log_id');
     }
 }
-

@@ -9,10 +9,16 @@ namespace Beehexa\HexaSync\Controller\Adminhtml\Log;
 
 class InlineEdit extends \Magento\Backend\App\Action
 {
+    /**
+     * Authorization level required to edit a log entry
+     */
+    public const ADMIN_RESOURCE = 'Beehexa_HexaSync::log_update';
 
     protected $jsonFactory;
 
     /**
+     * Constructor
+     *
      * @param \Magento\Backend\App\Action\Context $context
      * @param \Magento\Framework\Controller\Result\JsonFactory $jsonFactory
      */
@@ -62,4 +68,3 @@ class InlineEdit extends \Magento\Backend\App\Action
         ]);
     }
 }
-

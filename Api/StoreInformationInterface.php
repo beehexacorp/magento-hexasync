@@ -9,11 +9,15 @@ namespace Beehexa\HexaSync\Api;
 interface StoreInformationInterface
 {
     /**
+     * Get list
+     *
      * @return \Beehexa\HexaSync\Api\Data\StoreInformationDataInterface[]
      */
     public function getList();
 
     /**
+     * Get
+     *
      * @param string $storeId
      * @return \Beehexa\HexaSync\Api\Data\StoreInformationDataInterface
      */

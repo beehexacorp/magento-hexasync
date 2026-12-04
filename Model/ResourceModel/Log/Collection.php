@@ -31,8 +31,7 @@ class Collection extends AbstractCollection
     protected function _initSelect()
     {
         parent::_initSelect();
-        $this->setOrder($this->_idFieldName,'DESC');
+        $this->setOrder($this->_idFieldName, 'DESC');
         return $this;
     }
 }
-

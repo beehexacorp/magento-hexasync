@@ -293,4 +293,3 @@ class Log extends AbstractModel implements LogInterface
         return $this->setData(self::RETRY_COUNT, $retryCount);
     }
 }
-
