@@ -19,7 +19,7 @@ Faster and more accurate customer management process
 
 #### Website: https://www.beehexa.com/
 
-``beehexacorp/module-hexa-sync``
+``beehexacorp/module-hexasync``
 
 - [Main Functionalities](#markdown-header-main-functionalities)
 - [Installation](#markdown-header-installation)
