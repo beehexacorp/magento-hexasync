@@ -2,6 +2,7 @@
     "name": "beehexacorp/module-hexasync",
     "version": "25.4.2",
     "description": "Beehexa HexaSync integration",
+    "homepage": "https://www.beehexa.com/resources/open-source/magento-hexasync/",
     "type": "magento2-module",
     "require": {
         "php": ">=8.1||~8.4",
@@ -23,6 +24,9 @@
         "OSL-3.0",
         "AFL-3.0"
     ],
+    "support": {
+        "docs": "https://www.beehexa.com/resources/open-source/magento-hexasync/"
+    },
     "autoload": {
         "files": [
             "registration.php"
