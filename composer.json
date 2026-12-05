@@ -1,6 +1,6 @@
 {
     "name": "beehexacorp/module-hexasync",
-    "version": "25.4.2",
+    "version": "25.4.3",
     "description": "Beehexa HexaSync integration",
     "homepage": "https://www.beehexa.com/resources/open-source/magento-hexasync/",
     "type": "magento2-module",
