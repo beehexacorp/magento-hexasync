@@ -1,74 +1,75 @@
-# HexaSync Magento 2 connector module
+# HexaSync — Magento 2 connector module
 
-Operating your business while having to deal with disconnected systems can be quite time-consuming and costly. Our
-HexaSync Integration Platform, acting as a middleware, will help your businesses automate your operations seamlessly by
-connecting perfectly to both your legacy systems and modern SaaS applications.
+[![Latest Stable Version](https://img.shields.io/packagist/v/beehexacorp/module-hexasync.svg)](https://packagist.org/packages/beehexacorp/module-hexasync)
+[![Total Downloads](https://img.shields.io/packagist/dt/beehexacorp/module-hexasync.svg)](https://packagist.org/packages/beehexacorp/module-hexasync)
+[![PHP Version](https://img.shields.io/packagist/php-v/beehexacorp/module-hexasync.svg)](https://packagist.org/packages/beehexacorp/module-hexasync)
+[![License](https://img.shields.io/packagist/l/beehexacorp/module-hexasync.svg)](https://github.com/beehexacorp/magento-hexasync/blob/master/LICENSE)
 
-Connecting data between Magento 2 eCommerce Websites with ERP, CRM, POS, ACCOUNTING, and MARKETPLACES systems takes a
-lot of time, and money and involves spending numerous resources. Streamline your Magento 2 eCommerce operations with our
-fully managed middleware platform. Our HexaSync stays between Magento 2 and any other systems that help automate the
-data-sharing process and reduce the possibility of human error so that your company could focus on effectiveness and
-revenue.
+Connect your Magento 2 store to the **[HexaSync integration platform](https://www.beehexa.com/)** in one click.
+HexaSync is a managed middleware that keeps Magento 2 in sync with your ERP, CRM, POS, accounting and marketplace
+systems — automating inventory, orders and customer data so you cut manual work and human error.
 
-Through HexaSync, businesses save a lot of time and resources as business processes run seamlessly and efficiently:
-Faster and more accurate customer management process
+This module handles store registration and the OAuth 1.0a handshake with HexaSync for you — no need to create a
+Magento integration by hand.
 
-- Automated inventory management
-- Sales process updated and automated in real time
-- This is core modules for HexaSync's modules. Which adding Menu, Configuration section.
+- **Website:** https://www.beehexa.com/
+- **Docs:** https://www.beehexa.com/resources/open-source/magento-hexasync/
 
-#### Website: https://www.beehexa.com/
+## Requirements
 
-``beehexacorp/module-hexasync``
+| | Supported |
+|---|---|
+| Magento | 2.4 (`magento/framework >= 102`) |
+| PHP | 8.1 – 8.4 |
+| Depends on | [`beehexacorp/magento-base`](https://packagist.org/packages/beehexacorp/magento-base) (installed automatically) |
 
-- [Main Functionalities](#markdown-header-main-functionalities)
-- [Installation](#markdown-header-installation)
-- [Configuration](#markdown-header-configuration)
-- [Specifications](#markdown-header-specifications)
+## What it does
 
-## Main Functionalities
-
-This is core modules for HexaSync's modules.
-
-- The connector on the Magento application. Which add Menu and configuration section.
-- Support to create an integration account on Magento and a connection to HexaSync platform.
+- Adds the HexaSync connector under the Beehexa admin menu.
+- One-click **Register Store**: creates the Magento integration and runs Magento's OAuth 1.0a handshake with HexaSync automatically.
+- Establishes the connection used to sync orders, products, customers and inventory.
 
 ## Installation
 
-\* = in production please use the `--keep-generated` option
+> In production add the `--keep-generated` option to `setup:upgrade`.
 
-### Type 1: Zip file
+### Composer (recommended)
 
-- Unzip the zip file in `app/code/Beehexa`
-- Enable the module by running `php bin/magento module:enable Beehexa_HexaSync`
-- Apply database updates by running `php bin/magento setup:upgrade`\*
-- Flush the cache by running `php bin/magento cache:flush`
+```bash
+composer require beehexacorp/module-hexasync
+php bin/magento module:enable Beehexa_HexaSync
+php bin/magento setup:upgrade
+php bin/magento cache:flush
+```
 
-### Type 2: Composer
+### Manual (zip)
 
-- Install the module composer by running `composer require beehexacorp/module-hexasync`
-- enable the module by running `php bin/magento module:enable Beehexa_HexaSync`
-- apply database updates by running `php bin/magento setup:upgrade`\*
-- Flush the cache by running `php bin/magento cache:flush`
+1. Unzip into `app/code/Beehexa/HexaSync`.
+2. `php bin/magento module:enable Beehexa_HexaSync`
+3. `php bin/magento setup:upgrade`
+4. `php bin/magento cache:flush`
 
 ## Configuration
 
-Stores -> Configuration -> Beehexa Corp -> HexaSync Integration
+`Stores > Configuration > Beehexa Corp > HexaSync Integration`
 
 1. Check the **Service Endpoint** (default `https://app.hexasync.com`).
 2. Click **Register Store** and confirm.
 3. Sign in to HexaSync in the window that opens.
 
-The module creates the Magento integration and runs Magento's OAuth 1.0a handshake with HexaSync for you; there
-is no need to open System -> Integrations. When the window closes, the page reloads and shows the registered
-account. The handshake contract is described in [docs/hexasync-oauth-handshake.md](docs/hexasync-oauth-handshake.md).
-
-## Specifications
-
-- Cronjob
-    - beehexa_base_fetching_news
+When the window closes the page reloads and shows the registered account. The handshake contract is described in
+[`docs/hexasync-oauth-handshake.md`](docs/hexasync-oauth-handshake.md).
 
 ## More from Beehexa
 
-Part of Beehexa's open-source work:
-[HexaSync for Magento 2 on beehexa.com](https://www.beehexa.com/resources/open-source/magento-hexasync/)
+| Module | Purpose |
+|---|---|
+| [beehexacorp/magento-base](https://github.com/beehexacorp/magento-base) | Shared foundation (required) |
+| [beehexacorp/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
+| [beehexacorp/module-hexasync-metrics](https://github.com/beehexacorp/module-hexasync-metrics) | HexaSync health dashboard and reports |
+
+Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-source/magento-hexasync/).
+
+## License
+
+OSL-3.0 / AFL-3.0
