@@ -33,10 +33,7 @@
             "role": "Magento 2 plugin contributor"
         }
     ],
-    "license": [
-        "OSL-3.0",
-        "AFL-3.0"
-    ],
+    "license": "MIT",
     "support": {
         "docs": "https://www.beehexa.com/resources/open-source/magento-hexasync/"
     },
