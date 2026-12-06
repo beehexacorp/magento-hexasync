@@ -1,7 +1,7 @@
 {
     "name": "beehexacorp/module-hexasync",
     "version": "25.4.3",
-    "description": "Connect Magento 2 to the HexaSync integration platform - one-click store registration and OAuth 1.0a handshake to automate syncing of orders, products, customers and inventory with your ERP, CRM, POS, accounting and marketplace systems.",
+    "description": "Magento 2 connector module for HexaSync. Registers your store and runs the OAuth 1.0a handshake in one click.",
     "homepage": "https://www.beehexa.com/resources/open-source/magento-hexasync/",
     "type": "magento2-module",
     "keywords": [
