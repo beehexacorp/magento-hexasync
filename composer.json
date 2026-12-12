@@ -1,6 +1,6 @@
 {
     "name": "beehexa/module-hexasync",
-    "version": "25.4.3",
+    "version": "24.8.0",
     "description": "Magento 2 connector module for HexaSync. Registers your store and runs the OAuth 1.0a handshake in one click.",
     "homepage": "https://www.beehexa.com/resources/open-source/magento-hexasync/",
     "type": "magento2-module",
