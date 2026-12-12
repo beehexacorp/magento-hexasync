@@ -1,8 +1,8 @@
 # HexaSync — Magento 2 connector module
 
-[![Latest Stable Version](https://img.shields.io/packagist/v/beehexa/module-hexasync.svg)](https://packagist.org/packages/beehexa/module-hexasync)
-[![Total Downloads](https://img.shields.io/packagist/dt/beehexa/module-hexasync.svg)](https://packagist.org/packages/beehexa/module-hexasync)
-[![PHP Version](https://img.shields.io/packagist/php-v/beehexa/module-hexasync.svg)](https://packagist.org/packages/beehexa/module-hexasync)
+[![Latest Stable Version](https://img.shields.io/packagist/v/beehexacorp/module-hexasync.svg)](https://packagist.org/packages/beehexacorp/module-hexasync)
+[![Total Downloads](https://img.shields.io/packagist/dt/beehexacorp/module-hexasync.svg)](https://packagist.org/packages/beehexacorp/module-hexasync)
+[![PHP Version](https://img.shields.io/packagist/php-v/beehexacorp/module-hexasync.svg)](https://packagist.org/packages/beehexacorp/module-hexasync)
 [![License](https://img.shields.io/github/license/beehexacorp/magento-hexasync.svg)](LICENSE)
 
 Connect your Magento 2 store to the **[HexaSync integration platform](https://www.beehexa.com/)** from the Magento admin.
@@ -29,7 +29,7 @@ Magento admin.
 ### Composer (recommended)
 
 ```bash
-composer require beehexa/module-hexasync
+composer require beehexacorp/module-hexasync
 php bin/magento module:enable Beehexa_HexaSync
 php bin/magento setup:upgrade
 php bin/magento cache:flush
@@ -76,7 +76,7 @@ What the module adds:
 |---|---|
 | [beehexa/magento-base](https://github.com/beehexacorp/magento-base) | Shared foundation (required) |
 | [beehexa/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
-| [beehexa/module-hexasync-metrics](https://github.com/beehexacorp/module-hexasync-metrics) | HexaSync health dashboard and reports |
+| [beehexacorp/module-hexasync-metrics](https://github.com/beehexacorp/module-hexasync-metrics) | HexaSync health dashboard and reports |
 
 Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-source/magento-hexasync/).
 
