@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`Beehexa_HexaSync` (`beehexa/module-hexasync`) is a Magento 2.4 module published on Adobe Commerce Marketplace. It does no data syncing itself: its job is to create a Magento integration (OAuth credentials) and hand those credentials to the external HexaSync platform, which then calls Magento's REST API.
+`Beehexa_HexaSync` (`beehexacorp/module-hexasync`) is a Magento 2.4 module published on Adobe Commerce Marketplace. It does no data syncing itself: its job is to create a Magento integration (OAuth credentials) and hand those credentials to the external HexaSync platform, which then calls Magento's REST API.
 
 This git repository is the module directory only (`app/code/Beehexa/HexaSync` inside a Magento install, remote `beehexacorp/magento-hexasync`, branch `M2.4`). The surrounding Magento root (`../../../..`, Magento 2.4.7-p1) is a separate, unversioned dev sandbox.
 
