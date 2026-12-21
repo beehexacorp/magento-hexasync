@@ -19,8 +19,8 @@ Magento admin.
 | | Supported |
 |---|---|
 | Magento | 2.4 (`magento/framework >= 102`) |
-| PHP | 8.1 or later (`composer.json`: `>=8.1\|\|~8.4`) |
-| Depends on | [`beehexa/magento-base`](https://packagist.org/packages/beehexa/magento-base) `>=2` (installed automatically with Composer) |
+| PHP | 8.2, 8.3 or 8.4 (`composer.json`: `~8.2.0\|\|~8.3.0\|\|~8.4.0`) |
+| Depends on | [`beehexa/magento-base`](https://packagist.org/packages/beehexa/magento-base) `^2.4.4` (installed automatically with Composer) |
 
 ## Installation
 

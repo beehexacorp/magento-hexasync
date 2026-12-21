@@ -55,7 +55,7 @@ HexaSync pushes sync results to `POST /V1/hexasync/log` (`Model/LogRepository`, 
 
 ### Things that are easy to get wrong
 
-- **PHP floor is 8.1** (`composer.json`). Do not use typed class constants (`const string X`) or other 8.3-only syntax.
+- **PHP floor is 8.2** (`composer.json`; `beehexa/magento-base` 2.4.4 needs 8.2). Do not use typed class constants (`const string X`) or other 8.3-only syntax.
 - **Service Endpoint** is the config field `beehexa/hexasync/production_service` (default `https://app.hexasync.com` in `etc/config.xml`). Keep the field id: existing stores have values saved under it.
 - **Connector info scope**: `beehexa/connector/*` must be written with scope `stores` (`ScopeInterface::SCOPE_STORES`). Writing `store` produces rows Magento never reads; `Setup/Patch/Data/MigrateConnectorInfoScope` moves rows left by older versions.
 - **Wire contract with the HexaSync platform must not change without the platform team**: everything in `docs/hexasync-oauth-handshake.md`, the REST route URLs in `etc/webapi.xml`, and the integration's `all_resources` access.
