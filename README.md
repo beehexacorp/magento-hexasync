@@ -76,7 +76,7 @@ What the module adds:
 |---|---|
 | [beehexa/magento-base](https://github.com/beehexacorp/magento-base) | Shared foundation (required) |
 | [beehexa/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
-| [beehexa/module-hexasync-metrics](https://github.com/beehexa/module-hexasync-metrics) | HexaSync health dashboard and reports |
+| [beehexa/module-hexasync-metrics](https://github.com/beehexacorp/module-hexasync-metrics) | HexaSync health dashboard and reports |
 
 Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-source/magento-hexasync/).
 
