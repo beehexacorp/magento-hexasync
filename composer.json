@@ -18,7 +18,7 @@
         "oauth"
     ],
     "require": {
-        "php": "~8.2.0||~8.3.0||~8.4.0",
+        "php": "~8.2.0||~8.3.0||~8.4.0||~8.5.0",
         "magento/framework": ">=102",
         "beehexa/magento-base": "^2.4.4"
     },
