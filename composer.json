@@ -1,5 +1,5 @@
 {
-    "name": "beehexacorp/module-hexasync",
+    "name": "beehexa/module-hexasync",
     "version": "24.8.1",
     "description": "Magento 2 connector module for HexaSync. Registers your store and runs the OAuth 1.0a handshake in one click.",
     "homepage": "https://www.beehexa.com/resources/open-source/magento-hexasync/",
@@ -21,10 +21,6 @@
         "php": "~8.2.0||~8.3.0||~8.4.0",
         "magento/framework": ">=102",
         "beehexa/magento-base": "^2.4.4"
-    },
-    "replace": {
-        "beehexa/module-hexasync": "self.version",
-        "beehexacorp/module-hexa-sync": "self.version"
     },
     "authors": [
         {
